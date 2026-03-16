@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Workflow Agent</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Workflow Agent</h1>
+            <p class="subtitle">Natural language to automated workflows</p>
+        </header>
+
+        <section class="input-section">
+            <div class="api-key-row">
+                <label for="apiKey">API Key</label>
+                <input type="password" id="apiKey" placeholder="Enter your API key">
+            </div>
+            <div class="command-row">
+                <textarea id="userInput" placeholder="e.g., Collect latest AI news and send summary to my email..." rows="3"></textarea>
+            </div>
+            <div class="options-row">
+                <select id="notifChannel">
+                    <option value="">No notification</option>
+                    <option value="email">Email</option>
+                    <option value="telegram">Telegram</option>
+                </select>
+                <input type="text" id="notifRecipient" placeholder="Email or Telegram chat ID" class="hidden">
+                <button id="submitBtn" onclick="submitTask()">Run Task</button>
+            </div>
+        </section>
+
+        <section class="tasks-section">
+            <h2>Tasks</h2>
+            <div id="tasksList" class="tasks-list">
+                <p class="empty-state">No tasks yet. Submit a command above.</p>
+            </div>
+        </section>
+
+        <div id="taskDetail" class="task-detail hidden">
+            <div class="detail-overlay" onclick="closeDetail()"></div>
+            <div class="detail-panel">
+                <button class="close-btn" onclick="closeDetail()">&times;</button>
+                <h3>Task Detail</h3>
+                <div id="detailContent"></div>
+            </div>
+        </div>
+    </div>
+    <script src="/app.js"></script>
+</body>
+</html>
